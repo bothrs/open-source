@@ -189,8 +189,9 @@ The configs are designed to be layered on top of `root.biome.json`:
 - Type safety: `noExplicitAny` and `noNonNullAssertion` warn; `noImplicitAnyLet`, `noEvolvingTypes` and `noConfusingVoidType` error
 - `noParameterAssign` and `useThrowOnlyError` error
 - `useBlockStatements` and `useConsistentTypeDefinitions` (`type` over `interface`) error
+- Bug and hygiene rules, all errors: `noFloatingPromises`, `noMisusedPromises`, `noTsIgnore`, `noFocusedTests`, `noImportCycles`, `noAccumulatingSpread`, `useNodejsImportProtocol`, `noUselessElse`. `noSkippedTests` warns
 
-Requires Biome 2.3 or later.
+Requires Biome 2.4 or later. `noFloatingPromises` and `noMisusedPromises` are nursery rules and may be renamed in a later Biome release.
 
 ### Import organization
 
