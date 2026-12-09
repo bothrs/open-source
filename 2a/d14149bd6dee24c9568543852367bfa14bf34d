@@ -1,0 +1,29 @@
+README.md
+  s_3170f5a48e3984::t_f8636069007487 49
+biome.json
+  s_3170f5a48e3984::t_7ba9282e96fbe4 5
+package-lock.json
+  s_3170f5a48e3984::t_35d4be386fc5e8 13,46-48,61-102,106-108,122-124,138-140,144-146,157-159,163-165,176-178,182-184,195-197,201-203,214-216,230-232,1571,1574,1579
+package.json
+  s_3170f5a48e3984::t_6ab07a436e6601 19
+packages/biome-config/biome.json
+  s_3170f5a48e3984::t_988ae3b5cea02c 4-7
+packages/tsconfig/biome.json
+  s_3170f5a48e3984::t_d1ad3fcca3cfae 4-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2ad14149bd6dee24c9568543852367bfa14bf34d",
+  "prompts": {},
+  "sessions": {
+    "s_3170f5a48e3984": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d4eb696-4eed-4bae-a5ef-f6654c3da0eb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Thomas Ledoux <thomasledoux1@gmail.com>"
+    }
+  }
+}
