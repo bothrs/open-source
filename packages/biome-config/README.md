@@ -153,6 +153,8 @@ You can override any setting from the shared configs in your project's `biome.js
 
 `useConsistentTypeDefinitions` (prefers `type`) is off for `*.d.ts` files, where an `interface` is needed to merge into a global such as Express's `Request`. An `interface` inside `declare global` in a normal `.ts` file is still flagged: turn the rule off for that file with an override.
 
+`nest.biome.json` also turns on `style/noProcessEnv` as an error: read environment variables through `ConfigService`, not `process.env`. It is off for `env.validation.ts`, `env.ts`, tests, `test/`, `scripts/`, `*.config.*`, `migrations/` and `seed/`.
+
 ## Agent-style rule pack (Biome 2.6+)
 
 Custom GritQL rules for conventions that no built-in rule covers. Each message tells the coding agent what is wrong, what to write instead, and which convention to read. Opt in per project by extending `agent.biome.json`, next to the configs you already extend:

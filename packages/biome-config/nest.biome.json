@@ -3,7 +3,8 @@
   "linter": {
     "rules": {
       "style": {
-        "useImportType": "off"
+        "useImportType": "off",
+        "noProcessEnv": "error"
       }
     }
   },
@@ -11,5 +12,31 @@
     "parser": {
       "unsafeParameterDecoratorsEnabled": true
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "**/env.validation.ts",
+        "**/env.ts",
+        "**/*.spec.ts",
+        "**/*.e2e-spec.ts",
+        "**/*.int-spec.ts",
+        "**/test/**",
+        "**/scripts/**",
+        "**/*.config.ts",
+        "**/*.config.mts",
+        "**/*.config.js",
+        "**/*.config.mjs",
+        "**/migrations/**",
+        "**/seed/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noProcessEnv": "off"
+          }
+        }
+      }
+    }
+  ]
 }
