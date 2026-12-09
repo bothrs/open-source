@@ -151,6 +151,32 @@ You can override any setting from the shared configs in your project's `biome.js
 }
 ```
 
+## Agent-style rule pack (Biome 2.6+)
+
+Custom GritQL rules for conventions that no built-in rule covers. Each message tells the coding agent what is wrong, what to write instead, and which convention to read. Opt in per project with the top-level `plugins` list:
+
+```json
+{
+  "extends": ["@nimblestudio/biome-config/root.biome.json"],
+  "plugins": ["@nimblestudio/biome-config/presets/recommended"]
+}
+```
+
+| Preset        | Rules                                         |
+| ------------- | --------------------------------------------- |
+| `recommended` | `noAwaitInCondition`, `noReactFC`             |
+| `strict`      | `recommended` plus `noDefaultExportComponent` |
+
+A single rule works too, for example `@nimblestudio/biome-config/noReactFC`. Plugins need Biome 2.6 or later. Projects on Biome 2.4 or 2.5 can still extend the configs and ignore the pack.
+
+`noDefaultExportComponent` skips files with default-export needs (`*.stories.*`, `*.config.*`, `/pages/`, `/app/`, `/routes/`). Lazy-loaded route files still trip it, so it is not in `recommended`.
+
+### Writing a rule
+
+- Phrase the message as an instruction, include the replacement, and name the convention skill.
+- Keep the severity at `error`: agents may ignore warnings.
+- Put the rule in `plugins/`, list it in `biome-manifest.json`, and add it to a preset.
+
 ## Available configs
 
 | Config             | Description                                                                             |

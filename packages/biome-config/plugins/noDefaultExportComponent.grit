@@ -1,0 +1,10 @@
+// Convention: nimble-react:convention-react-component-structure, "No default exports".
+// Framework entry files that require a default export are skipped.
+or {
+  JsExportDefaultDeclarationClause(),
+  JsExportDefaultExpressionClause()
+} as $e where {
+  $filename <: r".*\.tsx$",
+  $filename <: not r".*(\.stories\.|\.config\.|\.test\.|\.spec\.|/pages/|/app/|/routes/|/\.storybook/).*",
+  register_diagnostic(span=$e, message="Do not default-export from a component file. Use a named export (export const UserCard = ...) so renames propagate and import names stay consistent. If a framework needs a default export here, add this file to the rule's exemptions. See nimble-react:convention-react-component-structure.", severity="error")
+}
