@@ -161,7 +161,7 @@ Custom GritQL rules for conventions that no built-in rule covers. Each message t
 }
 ```
 
-Add it to every `biome.json` that runs lint, including nested package configs: a root `plugins` entry does not reach packages with their own config. For the `strict` preset, list it in `plugins` instead: `"plugins": ["@nimblestudio/biome-config/presets/strict"]`.
+Add it to every `biome.json` that runs lint, including nested package configs: a root `plugins` entry does not reach packages with their own config. For the `strict` preset, list it in `plugins` instead, again in every config: `"plugins": ["@nimblestudio/biome-config/presets/strict"]`. A pack enabled only in the root config silently checks nothing in packages with their own config.
 
 | Preset        | Rules                                         |
 | ------------- | --------------------------------------------- |
