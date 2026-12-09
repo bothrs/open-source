@@ -1,0 +1,23 @@
+packages/biome-config/README.md
+  s_3170f5a48e3984::t_c5cd1fc0689724 192,194
+packages/biome-config/package.json
+  s_3170f5a48e3984::t_23127e258ecc98 25
+packages/biome-config/root.biome.json
+  s_3170f5a48e3984::t_ea94a61b7fcaaa 38-42,63-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "08ecfbc9b9f9e313d2cab8f3f6fd9e28a6d00707",
+  "prompts": {},
+  "sessions": {
+    "s_3170f5a48e3984": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d4eb696-4eed-4bae-a5ef-f6654c3da0eb",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Thomas Ledoux <thomasledoux1@gmail.com>"
+    }
+  }
+}
