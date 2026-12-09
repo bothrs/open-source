@@ -8,6 +8,16 @@ Shared TypeScript configurations for Nimble projects. Provides opinionated prese
 npm install -D @nimblestudio/tsconfig
 ```
 
+## TypeScript version
+
+The presets work on TypeScript 6 and 7. TypeScript 7 (the Go port) type-checks much faster but has no JS compiler API yet, which tools like Nest CLI still need. Install both:
+
+```bash
+npm install -D typescript@^6 tsgo@npm:typescript@^7
+```
+
+`tsc` then runs TypeScript 7, while tools load TypeScript 6. Check with `npx tsc --version`.
+
 ## Usage
 
 Extend from the config that matches your project type in your `tsconfig.json`:
@@ -97,7 +107,6 @@ Extend a preset and add your own `compilerOptions`, `include`, and `exclude` as 
 {
   "extends": "@nimblestudio/tsconfig/next.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }
@@ -123,24 +132,21 @@ The root `tsconfig.json` ties them together with [project references](https://ww
 ```json
 {
   "files": [],
-  "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
-  ]
+  "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }]
 }
 ```
 
 ## Available configs
 
-| Config                 | Extends  | Key settings                                                                  |
-| ---------------------- | -------- | ----------------------------------------------------------------------------- |
-| `base.json`            | -        | ES2022, strict mode, bundler module resolution, isolated modules              |
-| `node.json`            | base     | Adds Node.js types, `noEmit: true`                                            |
-| `nest.json`            | node     | Decorators, emit enabled, source maps, nodenext module resolution             |
-| `next.json`            | node     | DOM libs, JSX preserve, allows JS files, incremental builds                   |
-| `mastra.json`          | node     | ES2022 target, bundler resolution, emits to `dist/`                           |
-| `react-vite.json`      | base     | DOM libs, `jsx: react-jsx`, Vite client types, verbatim module syntax         |
-| `react-vite-node.json` | node     | ES2023, verbatim module syntax, erasable syntax only                          |
+| Config                 | Extends | Key settings                                                                          |
+| ---------------------- | ------- | ------------------------------------------------------------------------------------- |
+| `base.json`            | -       | ES2022, strict mode, bundler module resolution, isolated modules, strict checks below |
+| `node.json`            | base    | Adds Node.js types, `noEmit: true`                                                    |
+| `nest.json`            | node    | Decorators, emit enabled, source maps, nodenext module resolution                     |
+| `next.json`            | node    | DOM libs, JSX preserve, allows JS files, incremental builds                           |
+| `mastra.json`          | node    | ES2022 target, bundler resolution, emits to `dist/`                                   |
+| `react-vite.json`      | base    | DOM libs, `jsx: react-jsx`, Vite client types, verbatim module syntax                 |
+| `react-vite-node.json` | node    | ES2023, verbatim module syntax, erasable syntax only                                  |
 
 ### Config hierarchy
 
@@ -153,6 +159,22 @@ base.json
 │   └── react-vite-node.json
 └── react-vite.json
 ```
+
+## Strict checks
+
+`base.json` turns on these checks on top of `strict`, so every preset inherits them:
+
+| Option                        | Effect                                                      |
+| ----------------------------- | ----------------------------------------------------------- |
+| `noUncheckedIndexedAccess`    | Index access returns `T \| undefined`                       |
+| `noFallthroughCasesInSwitch`  | A non-empty `case` must `break`, `return` or `throw`        |
+| `noImplicitReturns`           | Every code path in a function must return                   |
+| `noImplicitOverride`          | Overriding a base class member needs the `override` keyword |
+| `noUnusedLocals`              | Unused variables and imports are errors                     |
+| `noUnusedParameters`          | Unused parameters are errors; prefix with `_` to opt out    |
+| `allowUnreachableCode: false` | Code after `return` or `throw` is an error                  |
+
+Turn one off in your own `tsconfig.json` only with a comment saying why.
 
 ## License
 
