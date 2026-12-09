@@ -46,6 +46,7 @@ type(scope): description
 Common types: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`
 
 Examples:
+
 - `feat(tsconfig): add Next.js config variant`
 - `fix(biome-config): update deprecated rule name`
 - `chore: update dependencies`
