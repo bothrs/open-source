@@ -17,8 +17,7 @@
       },
       "suspicious": {
         "noArrayIndexKey": "info",
-        "noUnknownAtRules": "info",
-        "noExplicitAny": "warn"
+        "noUnknownAtRules": "info"
       }
     }
   },

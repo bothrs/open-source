@@ -31,7 +31,11 @@
           "options": {
             "allow": ["assert", "error", "info", "warn", "timeLog", "time", "timeEnd"]
           }
-        }
+        },
+        "noExplicitAny": "warn",
+        "noImplicitAnyLet": "error",
+        "noEvolvingTypes": "error",
+        "noConfusingVoidType": "error"
       },
       "complexity": {
         "useLiteralKeys": "off"
@@ -49,7 +53,10 @@
           "options": {
             "style": "type"
           }
-        }
+        },
+        "noNonNullAssertion": "warn",
+        "noParameterAssign": "error",
+        "useThrowOnlyError": "error"
       }
     }
   },
@@ -61,11 +68,20 @@
           "options": {
             "identifierOrder": "natural",
             "groups": [
-              { "type": false, "source": [":URL:", ":NODE:"] },
+              {
+                "type": false,
+                "source": [":URL:", ":NODE:"]
+              },
               ":BLANK_LINE:",
-              { "type": false, "source": [":PACKAGE:"] },
+              {
+                "type": false,
+                "source": [":PACKAGE:"]
+              },
               ":BLANK_LINE:",
-              { "type": false, "source": [":ALIAS:", ":PATH:"] },
+              {
+                "type": false,
+                "source": [":ALIAS:", ":PATH:"]
+              },
               ":BLANK_LINE:"
             ]
           }

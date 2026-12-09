@@ -30,10 +30,7 @@ Extends the root config with React-specific linting rules and Tailwind CSS suppo
 ```json
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": [
-    "@nimblestudio/biome-config/root.biome.json",
-    "@nimblestudio/biome-config/react.biome.json"
-  ]
+  "extends": ["@nimblestudio/biome-config/root.biome.json", "@nimblestudio/biome-config/react.biome.json"]
 }
 ```
 
@@ -44,10 +41,7 @@ Extends the root config with Next.js-specific linting rules:
 ```json
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": [
-    "@nimblestudio/biome-config/root.biome.json",
-    "@nimblestudio/biome-config/next.biome.json"
-  ]
+  "extends": ["@nimblestudio/biome-config/root.biome.json", "@nimblestudio/biome-config/next.biome.json"]
 }
 ```
 
@@ -60,10 +54,7 @@ Extends the root config with NestJS-specific settings (decorator support, relaxe
 ```json
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": [
-    "@nimblestudio/biome-config/root.biome.json",
-    "@nimblestudio/biome-config/nest.biome.json"
-  ]
+  "extends": ["@nimblestudio/biome-config/root.biome.json", "@nimblestudio/biome-config/nest.biome.json"]
 }
 ```
 
@@ -113,10 +104,7 @@ Packages that need framework-specific rules add their own `biome.json` with `"ro
 ```json
 {
   "$schema": "../../node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": [
-    "@nimblestudio/biome-config/root.biome.json",
-    "@nimblestudio/biome-config/react.biome.json"
-  ],
+  "extends": ["@nimblestudio/biome-config/root.biome.json", "@nimblestudio/biome-config/react.biome.json"],
   "root": false
 }
 ```
@@ -165,12 +153,12 @@ You can override any setting from the shared configs in your project's `biome.js
 
 ## Available configs
 
-| Config              | Description                                              |
-| ------------------- | -------------------------------------------------------- |
-| `root.biome.json`   | Base formatter and linter settings (2-space indent, single quotes, import organization) |
-| `react.biome.json`  | React recommended linting, relaxed a11y rules, Tailwind CSS parsing |
-| `next.biome.json`   | Next.js recommended linting (sets React domain to `none`) |
-| `nest.biome.json`   | Unsafe parameter decorators, `useImportType` off         |
+| Config             | Description                                                                             |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| `root.biome.json`  | Base formatter and linter settings (2-space indent, single quotes, import organization) |
+| `react.biome.json` | React recommended linting, relaxed a11y rules, Tailwind CSS parsing                     |
+| `next.biome.json`  | Next.js recommended linting (sets React domain to `none`)                               |
+| `nest.biome.json`  | Unsafe parameter decorators, `useImportType` off                                        |
 
 ### Config composition
 
@@ -198,6 +186,11 @@ The configs are designed to be layered on top of `root.biome.json`:
 - Console logging restricted to `assert`, `error`, `info`, `warn`, `time`, `timeLog`, `timeEnd`
 - SVG title rule disabled
 - Literal keys rule disabled
+- Type safety: `noExplicitAny` and `noNonNullAssertion` warn; `noImplicitAnyLet`, `noEvolvingTypes` and `noConfusingVoidType` error
+- `noParameterAssign` and `useThrowOnlyError` error
+- `useBlockStatements` and `useConsistentTypeDefinitions` (`type` over `interface`) error
+
+Requires Biome 2.3 or later.
 
 ### Import organization
 
