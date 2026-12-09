@@ -1,0 +1,5 @@
+// Convention: nimble-react:convention-react-component-structure, "no React.FC".
+TsReferenceType() as $t where {
+  $t <: r"^(?:React\.)?(?:FC|FunctionComponent|VFC)\b.*",
+  register_diagnostic(span=$t, message="Do not type a component with React.FC or FunctionComponent. Type the props parameter inline instead, destructuring is fine: export const UserCard = ({ name }: UserCardProps) => { ... }. Remove the unused FC import. See nimble-react:convention-react-component-structure.", severity="error")
+}

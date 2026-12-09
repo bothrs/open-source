@@ -1,0 +1,5 @@
+// Convention: nimble-base:convention-code-style, "Never await inside a condition".
+JsIfStatement(test=$t) where {
+  $t <: contains JsAwaitExpression() as $a,
+  register_diagnostic(span=$a, message="Do not await inside a condition. Assign each awaited value to a named const first, then branch on the names. If the second call must only run when the first passes, return early instead of using &&. See nimble-base:convention-code-style, 'Never await inside a condition'.", severity="error")
+}

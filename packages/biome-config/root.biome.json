@@ -31,7 +31,15 @@
           "options": {
             "allow": ["assert", "error", "info", "warn", "timeLog", "time", "timeEnd"]
           }
-        }
+        },
+        "noExplicitAny": "warn",
+        "noImplicitAnyLet": "error",
+        "noEvolvingTypes": "error",
+        "noConfusingVoidType": "error",
+        "noTsIgnore": "error",
+        "noFocusedTests": "error",
+        "noSkippedTests": "warn",
+        "noImportCycles": "error"
       },
       "complexity": {
         "useLiteralKeys": "off"
@@ -49,7 +57,19 @@
           "options": {
             "style": "type"
           }
-        }
+        },
+        "noNonNullAssertion": "warn",
+        "noParameterAssign": "error",
+        "useThrowOnlyError": "error",
+        "useNodejsImportProtocol": "error",
+        "noUselessElse": "error"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error"
+      },
+      "performance": {
+        "noAccumulatingSpread": "error"
       }
     }
   },
@@ -61,16 +81,37 @@
           "options": {
             "identifierOrder": "natural",
             "groups": [
-              { "type": false, "source": [":URL:", ":NODE:"] },
+              {
+                "type": false,
+                "source": [":URL:", ":NODE:"]
+              },
               ":BLANK_LINE:",
-              { "type": false, "source": [":PACKAGE:"] },
+              {
+                "type": false,
+                "source": [":PACKAGE:"]
+              },
               ":BLANK_LINE:",
-              { "type": false, "source": [":ALIAS:", ":PATH:"] },
+              {
+                "type": false,
+                "source": [":ALIAS:", ":PATH:"]
+              },
               ":BLANK_LINE:"
             ]
           }
         }
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.d.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useConsistentTypeDefinitions": "off"
+          }
+        }
+      }
+    }
+  ]
 }

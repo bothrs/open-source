@@ -19,9 +19,23 @@
     "root.biome.json",
     "react.biome.json",
     "next.biome.json",
-    "nest.biome.json"
+    "nest.biome.json",
+    "agent.biome.json",
+    "biome-manifest.json",
+    "plugins"
   ],
   "peerDependencies": {
-    "@biomejs/biome": ">=2.0.0"
+    "@biomejs/biome": ">=2.4.0"
+  },
+  "exports": {
+    ".": {
+      "biome": "./biome-manifest.json"
+    },
+    "./root.biome.json": "./root.biome.json",
+    "./react.biome.json": "./react.biome.json",
+    "./next.biome.json": "./next.biome.json",
+    "./nest.biome.json": "./nest.biome.json",
+    "./agent.biome.json": "./agent.biome.json",
+    "./package.json": "./package.json"
   }
 }

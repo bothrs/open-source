@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "plugins": {
+    "rules": [
+      { "noAwaitInCondition": "./plugins/noAwaitInCondition.grit" },
+      { "noReactFC": "./plugins/noReactFC.grit" },
+      { "noDefaultExportComponent": "./plugins/noDefaultExportComponent.grit" }
+    ],
+    "presets": {
+      "recommended": ["noAwaitInCondition", "noReactFC"],
+      "strict": ["noAwaitInCondition", "noReactFC", "noDefaultExportComponent"]
+    }
+  }
+}
