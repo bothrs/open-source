@@ -1,0 +1,21 @@
+packages/biome-config/README.md
+  s_3170f5a48e3984::t_d134390ed0a47c 156-157
+packages/biome-config/nest.biome.json
+  s_3170f5a48e3984::t_48104973f88633 6-7,15-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "05ce3dd115c3208e8c235a4d8355ad04e5ab3de6",
+  "prompts": {},
+  "sessions": {
+    "s_3170f5a48e3984": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d4eb696-4eed-4bae-a5ef-f6654c3da0eb",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Thomas Ledoux <thomasledoux1@gmail.com>"
+    }
+  }
+}
