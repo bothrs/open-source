@@ -1,0 +1,29 @@
+packages/biome-config/README.md
+  s_3170f5a48e3984::t_cde7ac894894b9 154-179
+packages/biome-config/biome-manifest.json
+  s_3170f5a48e3984::t_f5ed8c0ac819b2 1-14
+packages/biome-config/package.json
+  s_3170f5a48e3984::t_918c90222b5c0b 22-24,28-37
+packages/biome-config/plugins/noAwaitInCondition.grit
+  s_3170f5a48e3984::t_f1e708c80cf57a 1-5
+packages/biome-config/plugins/noDefaultExportComponent.grit
+  s_3170f5a48e3984::t_5b289335718e07 1-10
+packages/biome-config/plugins/noReactFC.grit
+  s_3170f5a48e3984::t_977250b36e659c 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cade53517e0940d9e2bc93075e10a40591b1dd68",
+  "prompts": {},
+  "sessions": {
+    "s_3170f5a48e3984": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d4eb696-4eed-4bae-a5ef-f6654c3da0eb",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Thomas Ledoux <thomasledoux1@gmail.com>"
+    }
+  }
+}
