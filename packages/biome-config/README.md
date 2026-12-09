@@ -153,14 +153,15 @@ You can override any setting from the shared configs in your project's `biome.js
 
 ## Agent-style rule pack (Biome 2.6+)
 
-Custom GritQL rules for conventions that no built-in rule covers. Each message tells the coding agent what is wrong, what to write instead, and which convention to read. Opt in per project with the top-level `plugins` list:
+Custom GritQL rules for conventions that no built-in rule covers. Each message tells the coding agent what is wrong, what to write instead, and which convention to read. Opt in per project by extending `agent.biome.json`, next to the configs you already extend:
 
 ```json
 {
-  "extends": ["@nimblestudio/biome-config/root.biome.json"],
-  "plugins": ["@nimblestudio/biome-config/presets/recommended"]
+  "extends": ["@nimblestudio/biome-config/root.biome.json", "@nimblestudio/biome-config/agent.biome.json"]
 }
 ```
+
+Add it to every `biome.json` that runs lint, including nested package configs: a root `plugins` entry does not reach packages with their own config. For the `strict` preset, list it in `plugins` instead: `"plugins": ["@nimblestudio/biome-config/presets/strict"]`.
 
 | Preset        | Rules                                         |
 | ------------- | --------------------------------------------- |
